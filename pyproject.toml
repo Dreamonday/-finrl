@@ -1,0 +1,29 @@
+[project]
+name = "finrl"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "gymnasium>=1.2.3",
+    "jmespath>=1.1.0",
+    "loguru>=0.7.3",
+    "numpy>=2.4.3",
+    "pandas>=3.0.1",
+    "polars>=1.39.0",
+    "pyecharts>=2.1.0",
+    "quantstats>=0.0.81",
+    "rootutils>=1.0.7",
+    "sb3-contrib>=2.7.1",
+    "stable-baselines3[extra]>=2.7.1",
+    "tenacity>=9.1.4",
+    "torch>=2.10.0",
+    "torchaudio>=2.10.0",
+    "torchvision>=0.25.0",
+    "wandb>=0.25.1",
+]
+[[tool.uv.index]]
+name = "aliyun"
+#url = "https://mirrors.aliyun.com/pypi/simple/"
+url = "http://mirrors.cloud.aliyuncs.com/pypi/simple/" # 内网
+default = true
