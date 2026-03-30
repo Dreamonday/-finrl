@@ -5,6 +5,8 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "akshare>=1.18.46",
+    "curl-cffi>=0.13.0",
     "gymnasium>=1.2.3",
     "jmespath>=1.1.0",
     "loguru>=0.7.3",
@@ -24,6 +26,6 @@ dependencies = [
 ]
 [[tool.uv.index]]
 name = "aliyun"
-#url = "https://mirrors.aliyun.com/pypi/simple/"
-url = "http://mirrors.cloud.aliyuncs.com/pypi/simple/" # 内网
+url = "https://mirrors.aliyun.com/pypi/simple/"
+#url = "http://mirrors.cloud.aliyuncs.com/pypi/simple/" # 内网
 default = true

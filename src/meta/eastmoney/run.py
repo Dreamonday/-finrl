@@ -10,7 +10,8 @@ from tqdm import tqdm
 
 # 确保项目根目录在 sys.path 中
 rootutils.setup_root(__file__, indicator="pyproject.toml", pythonpath=True)
-from src.data.eastmoney.spiders.kline import fetch_kline  # noqa: E402
+from src.meta.eastmoney.spiders.kline import fetch_kline  # noqa: E402
+from src.meta.eastmoney.spiders.market_capitalization import fetch_market_capitalization  # noqa: E402
 
 def download():
     # 1. 准备基础路径与数据源
@@ -39,12 +40,23 @@ def download():
             try:
                 # 执行网络请求并解析数据
                 kline_df = fetch_kline(current_session, market, symbol)
-
-                if kline_df is not None and not kline_df.is_empty():
-                    kline_df.write_parquet(output_dir / f"{symbol}.parquet")
-                else:
-                    progress_bar.write(f"⚠️  {name}: 返回数据为空，跳过保存")
-
+                market_capitalization_df = fetch_market_capitalization(current_session, market, symbol)
+                if kline_df.is_empty():
+                    progress_bar.write(f"⚠️  {name}: K 线为空，跳过保存")
+                    continue
+                if market_capitalization_df.is_empty():
+                    progress_bar.write(f"⚠️  {name}: 市值为空，跳过保存")
+                    continue
+                df = (
+                    kline_df
+                    .join_asof(
+                        market_capitalization_df,
+                        on="日期",
+                        strategy="backward",
+                    )
+                    .with_columns(pl.lit(symbol).alias("股票代码"))
+                )
+                df.write_parquet(output_dir / f"{symbol}.parquet")
                 # --- 反爬与休眠调度 ---
                 time_elapsed_since_start = time.time() - work_period_start_time
 

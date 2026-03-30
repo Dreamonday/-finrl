@@ -48,7 +48,6 @@ def fetch_kline(
             [
                 pl.col("日期").str.to_date(),
                 pl.col(SCHEMA).exclude("日期").replace("", None).cast(pl.Float64),
-                pl.lit(symbol).alias("股票代码"),
             ]
-        )
+        ).sort("日期")
     )
